@@ -1,0 +1,144 @@
+---
+import NextLayout from '../../../layouts/NextLayout.astro';
+import Gallery from '../../../components/Gallery.astro';
+import WideGallery from '../../../components/WideGallery.astro';
+import ResponsiveImage from '../../../components/ResponsiveImage.astro';
+import NextEnd from '../../../components/next/NextEnd.astro';
+import { haloArtDirection } from '../../../data/art-direction/halo';
+import { artIndexVisible } from '../../../config/features';
+
+const {
+  title,
+  studio,
+  role,
+  team,
+  year,
+  credit,
+  hero,
+  summary,
+  intro,
+  scaleImpact,
+  multiplayerDirection,
+  video,
+  artIndex,
+  sections,
+  closing,
+} = haloArtDirection;
+
+const links = [
+  ...(artIndexVisible ? [{ href: artIndex.href, label: 'Read the Art Index' }] : []),
+  { href: '/next/concept/halo/', label: 'Halo concept art' },
+  { href: '/next/art-direction/', label: 'All art direction' },
+];
+---
+
+<NextLayout
+  title={`${title} Art Direction`}
+  description={`${summary} Art direction by Darren Bacon for ${title}.`}
+  ogImage={`https://www.darrenbacon.com${hero}`}
+>
+  <section>
+    <div class="next-case-hero">
+      <ResponsiveImage src={hero} alt="" preset="full" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="next-pad next-section">
+      <p><a class="next-link" href="/next/art-direction/">Art direction</a></p>
+      <h1 style="margin-top: 1rem">{title}</h1>
+      <p class="next-lead">{summary}</p>
+      <p class="next-meta">{role}, {team}, {studio}, {year}. {credit}.</p>
+    </div>
+  </section>
+
+  <section class="next-pad next-measure next-stack">
+    {intro.map((paragraph) => <p>{paragraph}</p>)}
+  </section>
+
+  <section class="next-pad next-section">
+    <h2>{scaleImpact.title}</h2>
+    <p class="next-measure next-kicker-free">{scaleImpact.intro}</p>
+    <ul class="next-facts">
+      {
+        scaleImpact.stats.map((stat) => (
+          <li>
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="next-pad next-section next-split">
+    <div>
+      <h2>{multiplayerDirection.title}</h2>
+      {multiplayerDirection.paragraphs.map((paragraph) => <p class="next-kicker-free">{paragraph}</p>)}
+      <ul class="next-list">
+        {multiplayerDirection.highlights.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <div>
+      <h2>{video.title}</h2>
+      <p class="next-kicker-free">{video.description}</p>
+      <div class="next-plain">
+        <div class="aspect-video">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}`}
+            title={video.title}
+            class="h-full w-full"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          />
+        </div>
+        <p class="next-kicker-free">
+          <a class="next-link" href={video.url} target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {
+    artIndexVisible && (
+      <section class="next-pad next-section next-split">
+        <div>
+          <h2>{artIndex.title}</h2>
+          <p class="next-meta">{artIndex.kicker}. {artIndex.version}</p>
+          <p class="next-kicker-free">{artIndex.summary}</p>
+          <p class="next-kicker-free">
+            <a class="next-link" href={artIndex.href}>Read the Art Index</a>
+          </p>
+        </div>
+        <a href={artIndex.href}>
+          <ResponsiveImage src={artIndex.cover} alt="Halo Art Index cover" preset="tile2" class="h-full w-full object-cover object-top" />
+        </a>
+      </section>
+    )
+  }
+
+  {
+    sections.map((section) => (
+      <section class="next-pad next-section">
+        <h2>{section.title}</h2>
+        <p class="next-measure next-kicker-free">{section.description}</p>
+        <div class="next-plain">
+          {section.layout === 'wide' ? (
+            <WideGallery images={section.images} altPrefix={section.title} groupId={`halo-${section.id}`} />
+          ) : (
+            <Gallery
+              images={section.images.map((image) => image.src)}
+              altPrefix={`${title} ${section.title}`}
+              groupId={`halo-${section.id}`}
+            />
+          )}
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="next-pad next-section next-measure next-stack">
+    <h2>{closing.title}</h2>
+    {closing.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </section>
+
+  <NextEnd links={links} />
+</NextLayout>

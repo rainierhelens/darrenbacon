@@ -1,0 +1,37 @@
+---
+import ResponsiveImage from '../ResponsiveImage.astro';
+
+interface Props {
+  title: string;
+  image: string;
+  imageAlt: string;
+  text: string;
+  href?: string;
+  linkLabel?: string;
+  flip?: boolean;
+  fit?: 'cover' | 'contain';
+}
+
+const { title, image, imageAlt, text, href, linkLabel, flip = false, fit = 'cover' } = Astro.props;
+---
+
+<article class:list={['next-project', flip && 'is-flip']}>
+  <div class:list={['next-project-media', fit === 'contain' && 'is-contain']}>
+    {
+      href ? (
+        <a href={href}>
+          <ResponsiveImage src={image} alt={imageAlt} preset="wide" class="h-full w-full object-cover" />
+        </a>
+      ) : (
+        <ResponsiveImage src={image} alt={imageAlt} preset="wide" class="h-full w-full object-cover" />
+      )
+    }
+  </div>
+  <div>
+    <h2>{title}</h2>
+    <p>{text}</p>
+    {href && linkLabel && (
+      <a class="next-link" href={href}>{linkLabel}</a>
+    )}
+  </div>
+</article>

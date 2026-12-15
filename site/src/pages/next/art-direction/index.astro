@@ -1,0 +1,62 @@
+---
+import NextLayout from '../../../layouts/NextLayout.astro';
+import NextProject from '../../../components/next/NextProject.astro';
+import NextEnd from '../../../components/next/NextEnd.astro';
+import { haloArtDirection } from '../../../data/art-direction/halo';
+import { deadropArtDirection } from '../../../data/art-direction/deadrop';
+import { marathonArtDirection, MARATHON_LOGO } from '../../../data/art-direction/marathon';
+import { marathonCaseStudyVisible } from '../../../config/features';
+import { nextWorkLead } from '../../../data/next';
+
+const marathonNote =
+  'Commerce and Events Art Lead, owning the visual strategy for how a live game earns: cosmetics, earnables, events, and the storefront players see every day. Sets direction for seasonal cosmetics, Battle Pass earnables, and store presentation across launch seasons. Directs live-event and commerce art on a seasonal cadence. Back at Bungie, applying franchise fluency built on Destiny and Halo to a new universe. Full case study with imagery arrives as seasons ship.';
+---
+
+<NextLayout
+  title="Art Direction"
+  description="Art direction samples by Darren Bacon: style guides, world building, and shipped AAA production work."
+>
+  <section class="next-pad next-section">
+    <h1>Art direction</h1>
+    <p class="next-lead">{nextWorkLead}</p>
+
+    <NextProject
+      title="Halo Infinite"
+      image={haloArtDirection.hero}
+      imageAlt="Halo Infinite art direction"
+      text="Art Director on multiplayer and live content: visual targets, environment passes, and production polish across shipped seasons."
+      href="/next/art-direction/halo/"
+      linkLabel="Read the case study"
+    />
+    <NextProject
+      title="DEADROP"
+      image={deadropArtDirection.hero}
+      imageAlt="DEADROP art direction"
+      text="Art Director across Snapshots I through VII: live reveals in LA, Dallas, and Vegas, Midnight Ride, and the 2024 showcase trailer built from in-engine captures."
+      href="/next/art-direction/deadrop/"
+      linkLabel="Read the case study"
+      flip
+    />
+    {
+      marathonCaseStudyVisible ? (
+        <NextProject
+          title="Marathon"
+          image={marathonArtDirection.hero}
+          imageAlt="Marathon art direction"
+          text="Commerce and Events Art Lead: seasonal cosmetics, Battle Pass earnables, store presentation, and live-service event art across two launch seasons."
+          href="/next/art-direction/marathon/"
+          linkLabel="Read the case study"
+        />
+      ) : (
+        <NextProject
+          title="Marathon"
+          image={MARATHON_LOGO}
+          imageAlt="Marathon"
+          text={marathonNote}
+          fit="contain"
+        />
+      )
+    }
+  </section>
+  <NextEnd />
+</NextLayout>

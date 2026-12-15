@@ -1,0 +1,30 @@
+---
+import NextLayout from '../../layouts/NextLayout.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { site, socialLinks } from '../../data/site';
+import { nextContact } from '../../data/next';
+
+const mailtoHref = `mailto:${site.email}`;
+const linkedIn = socialLinks.find((link) => link.label === 'LinkedIn');
+---
+
+<NextLayout title={nextContact.title} description={nextContact.lead}>
+  <section class="next-pad next-section">
+    <div class="next-measure">
+      <h1>{nextContact.title}</h1>
+      <p class="next-lead">{nextContact.lead}</p>
+      <nav class="next-jumps" aria-label="Other ways to reach Darren">
+        <a href={mailtoHref}>{site.email}</a>
+        {
+          linkedIn && (
+            <a href={linkedIn.href} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+          )
+        }
+        <a href="/next/brief/">Leadership brief</a>
+      </nav>
+      <ContactForm submitClass="next-button" />
+    </div>
+  </section>
+</NextLayout>

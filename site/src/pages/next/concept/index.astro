@@ -1,0 +1,33 @@
+---
+import NextLayout from '../../../layouts/NextLayout.astro';
+import NextProject from '../../../components/next/NextProject.astro';
+import NextEnd from '../../../components/next/NextEnd.astro';
+import { conceptGalleries } from '../../../data/site';
+import galleries from '../../../data/galleries.json';
+import { nextConceptLead } from '../../../data/next';
+---
+
+<NextLayout title="Concept Art" description="Concept art galleries by Darren Bacon: Halo, Destiny, Disney, DEADROP, and more.">
+  <section class="next-pad next-section">
+    <h1>Concept art</h1>
+    <p class="next-lead">{nextConceptLead}</p>
+    {
+      conceptGalleries.map((gallery, index) => {
+        const key = gallery.slug.toUpperCase();
+        const count = galleries[key as keyof typeof galleries]?.length ?? 0;
+        return (
+          <NextProject
+            title={gallery.label}
+            image={gallery.preview}
+            imageAlt={`${gallery.label} concept art`}
+            text={`${gallery.role}, ${gallery.period}. ${count} images. ${gallery.whyItMattered}`}
+            href={`/next/concept/${gallery.slug}/`}
+            linkLabel="Open the gallery"
+            flip={index % 2 === 1}
+          />
+        );
+      })
+    }
+  </section>
+  <NextEnd />
+</NextLayout>

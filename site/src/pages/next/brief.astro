@@ -1,0 +1,438 @@
+---
+import NextLayout from '../../layouts/NextLayout.astro';
+import { site, socialLinks } from '../../data/site';
+import {
+  impactStats,
+  signatureCredentials,
+  leadershipCredentials,
+  featuredRecommendation,
+} from '../../data/leadership';
+import { shippedGames } from '../../data/credits';
+import { press } from '../../data/press';
+import { publications } from '../../data/publications';
+import { RESUME_PDF_URL, RESUME_PDF_FILENAME } from '../../config/features';
+
+const linkedIn = socialLinks.find((link) => link.label === 'LinkedIn');
+const linkedInHref = linkedIn?.href ?? 'https://www.linkedin.com/in/darrenbacon/';
+const mailtoHref = `mailto:${site.email}`;
+const gdcTalks = press.filter((item) => item.outlet.includes('GDC')).length;
+const bookCount = publications.length;
+const pressOutlets = [...new Set(press.filter((item) => !item.outlet.includes('GDC')).map((item) => item.outlet))];
+
+const briefTitles = ['Halo Infinite - Multiplayer', 'Halo 5: Guardians', 'Destiny', 'Marathon'];
+const topShipped = briefTitles.flatMap((title) => {
+  const game = shippedGames.find((item) => item.title === title);
+  return game ? [{ title: game.title, credit: game.credit, year: game.year }] : [];
+});
+
+const briefHighlights = [
+  {
+    title: 'Stewarded $5B franchises',
+    body: 'Authored the Halo Art Index (Bungie Legacy Style Guide) to return Halo’s art style to its legacy Bungie roots, directing a ~400-artist program through vision, style guides, and consumer products.',
+  },
+  {
+    title: 'Built and ran a studio art team',
+    body: 'Stood up and led a full game studio art team from scratch plus co-developers at Midnight Society, driving DEADROP from concept through seven pre-alphas and three major showcase events.',
+  },
+  {
+    title: 'Drives live-service and commerce',
+    body: 'Leads commerce, earnables, and live-events art on Marathon: seasonal cadence, monetization, and the business of a live game, not just its visuals.',
+  },
+];
+
+const briefCredentials = leadershipCredentials.map((cred) => ({
+  title: cred.title
+    .replace('Managing at Microsoft II: Deliver Results Through Teams', 'Managing at Microsoft II')
+    .replace('CompTIA Project+ (Project Management)', 'CompTIA Project+'),
+  meta: `${cred.issuer}${cred.year ? `, ${cred.year}` : ''}`,
+}));
+
+const briefStats = impactStats.map((stat) => ({
+  value: stat.value,
+  label: stat.label
+    .replace('Best Game, Destiny (2015)', 'Best Game, Destiny')
+    .replace('AAA franchises shipped: Halo, Destiny, Marathon', 'AAA franchises: Halo, Destiny, Marathon')
+    .replace('Players reached across shipped titles', 'Players reached')
+    .replace('Studios: Bungie, 343, Midnight Society, Disney, ILM, EA', 'Studios across games and film'),
+}));
+
+const briefRoles = signatureCredentials.map((cred) => cred.replace(/ — /g, ', ').replace(/—/g, ', '));
+---
+
+<NextLayout
+  title="Leadership brief"
+  description="One-page leadership brief for Darren Bacon, art director for franchise and studio leadership."
+>
+  <div class="next-brief-toolbar">
+    <a href="/next/">Back</a>
+    <a class="next-button" href="/next/contact/">Contact</a>
+    <a id="brief-pdf" href={RESUME_PDF_URL} download={RESUME_PDF_FILENAME} data-file-name={RESUME_PDF_FILENAME}>
+      Download PDF
+    </a>
+    <button type="button" id="print-btn">Print</button>
+  </div>
+
+  <article class="next-brief">
+    <header class="brief-head">
+      <div>
+        <h1>{site.name}</h1>
+        <p class="brief-role">{site.tagline}</p>
+      </div>
+      <ul class="brief-contact">
+        <li><a href={mailtoHref}>{site.email}</a></li>
+        <li><a href={linkedInHref}>linkedin.com/in/darrenbacon</a></li>
+        <li><a href={site.url}>darrenbacon.com</a></li>
+      </ul>
+    </header>
+
+    <p class="brief-summary">
+      Art Director on Halo Infinite multiplayer and live teams, and author of the Halo Art Index
+      (Bungie Legacy Style Guide). At Bungie I helped shape Destiny’s visual identity from its
+      earliest beginnings, creating a universe from the ground up. Studio Art Director at Midnight
+      Society, now Commerce and Events Art Lead on Marathon.
+    </p>
+
+    <p class="brief-roles">{briefRoles.join('  ·  ')}</p>
+
+    <ul class="brief-stats">
+      {
+        briefStats.map((stat) => (
+          <li>
+            <span class="value">{stat.value}</span>
+            <span class="label">{stat.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="brief-cols">
+      <div>
+        <h2>What I bring</h2>
+        {
+          briefHighlights.map((item) => (
+            <div class="brief-block">
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div>
+        <h2>Selected shipped titles</h2>
+        <ul class="brief-list">
+          {
+            topShipped.map((game) => (
+              <li>
+                <span class="title">{game.title}</span>
+                <span class="meta">{game.credit}, {game.year}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <h2 class="spaced">Leadership credentials</h2>
+        <ul class="brief-list">
+          {
+            briefCredentials.map((cred) => (
+              <li>
+                <span class="title">{cred.title}</span>
+                <span class="meta">{cred.meta}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <h2 class="spaced">Recognition</h2>
+        <p class="brief-recognition">
+          {gdcTalks} GDC talks from 2015 to 2026. {bookCount} published art books. Featured in {pressOutlets.join(', ')}.
+        </p>
+      </div>
+    </div>
+
+    <blockquote class="brief-quote">
+      <p>&ldquo;{featuredRecommendation.shortQuote}&rdquo;</p>
+      <cite>{featuredRecommendation.name}, Academy Award-winning Production Designer; VP and ECD, Lucasfilm</cite>
+    </blockquote>
+  </article>
+</NextLayout>
+
+<style>
+  .next-brief-toolbar {
+    width: min(8.5in, calc(100% - 2rem));
+    margin: 1.25rem auto 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.25rem;
+  }
+
+  .next-brief-toolbar a:not(.next-button),
+  .next-brief-toolbar button {
+    color: var(--color-muted);
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .next-brief {
+    width: 8.5in;
+    height: 11in;
+    max-width: calc(100% - 2rem);
+    margin: 0 auto 3rem;
+    background: #fff;
+    color: #1a1a1f;
+    padding: 0.5in 0.58in;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .brief-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .next-brief h1 {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.1;
+    color: #1a1a1f;
+  }
+
+  .brief-role {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: #33333a;
+  }
+
+  .brief-contact {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: right;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .brief-contact a {
+    color: #33333a;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .brief-summary,
+  .brief-roles {
+    margin: 12px 0 0;
+    font-size: 13.5px;
+    line-height: 1.4;
+    color: #33333a;
+  }
+
+  .brief-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 14px 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .brief-stats .value {
+    display: block;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: #1a1a1f;
+    line-height: 1.1;
+  }
+
+  .brief-stats .label {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    line-height: 1.3;
+    color: #55555f;
+  }
+
+  .brief-cols {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 26px;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .next-brief h2 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #1a1a1f;
+  }
+
+  .next-brief h2.spaced {
+    margin-top: 14px;
+  }
+
+  .brief-block {
+    margin-bottom: 10px;
+  }
+
+  .next-brief h3 {
+    margin: 0;
+    font-size: 14px;
+    color: #1a1a1f;
+  }
+
+  .brief-block p,
+  .brief-recognition {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: #44444c;
+  }
+
+  .brief-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .brief-list li {
+    margin-bottom: 8px;
+  }
+
+  .brief-list .title {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .brief-list .meta {
+    display: block;
+    font-size: 11.5px;
+    color: #55555f;
+  }
+
+  .brief-quote {
+    margin: 12px 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .brief-quote p {
+    margin: 0;
+    font-size: 13px;
+    font-style: normal;
+    line-height: 1.4;
+    color: #2a2a30;
+  }
+
+  .brief-quote cite {
+    display: block;
+    margin-top: 6px;
+    font-style: normal;
+    font-size: 11.5px;
+    color: #55555f;
+  }
+
+  @media (max-width: 700px) {
+    .next-brief {
+      width: auto;
+      height: auto;
+      overflow: visible;
+      padding: 28px 22px;
+    }
+
+    .brief-head,
+    .brief-cols {
+      grid-template-columns: 1fr;
+      display: grid;
+    }
+
+    .brief-contact {
+      text-align: left;
+    }
+
+    .brief-stats {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media print {
+    .next-brief {
+      width: 8.5in;
+      height: 11in;
+      max-width: none;
+      margin: 0;
+      box-shadow: none;
+      overflow: hidden;
+    }
+
+    .brief-contact a {
+      text-decoration: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  document.getElementById('print-btn')?.addEventListener('click', function () {
+    window.print();
+  });
+
+  document.getElementById('brief-pdf')?.addEventListener(
+    'click',
+    function (event) {
+      var link = event.currentTarget;
+      if (!link || link.tagName !== 'A') return;
+
+      var primary = event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+      if (primary) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+
+      trackPdfDownload(link);
+      if (primary) savePdf(link.href, link.getAttribute('download') || link.getAttribute('data-file-name'));
+    },
+    true,
+  );
+
+  function trackPdfDownload(link) {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', 'file_download', {
+      file_extension: 'pdf',
+      file_name: link.getAttribute('data-file-name') || 'Darren-Bacon-Leadership-Brief.pdf',
+      link_url: link.href,
+      link_text: (link.textContent || 'Download PDF').replace(/\s+/g, ' ').trim(),
+      transport_type: 'beacon',
+    });
+    window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: false }));
+  }
+
+  function savePdf(href, fileName) {
+    fetch(href)
+      .then(function (response) {
+        if (!response.ok) throw new Error('download failed');
+        return response.blob();
+      })
+      .then(function (blob) {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = fileName || 'Darren-Bacon-Leadership-Brief.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 2000);
+      })
+      .catch(function () {
+        window.location.assign(href);
+      });
+  }
+</script>

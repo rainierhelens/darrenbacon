@@ -22,7 +22,7 @@ function isIndexablePage(page) {
   const file = path.join(distDir, ...pathname.split('/').filter(Boolean), 'index.html');
   if (!fs.existsSync(file)) return true;
   const head = fs.readFileSync(file, 'utf8').slice(0, 2000);
-  return !/http-equiv="refresh"/i.test(head);
+  return !/http-equiv="refresh"/i.test(head) && !/\bnoindex\b/i.test(head);
 }
 
 /**

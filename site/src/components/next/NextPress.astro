@@ -1,0 +1,30 @@
+---
+import { press } from '../../data/press';
+---
+
+{
+  press.length > 0 && (
+    <section class="next-pad next-section">
+      <h2>Press and recognition</h2>
+      <ul class="next-press">
+        {press.map((item) => (
+          <li>
+            <p>
+              {item.href ? (
+                <a href={item.href} target="_blank" rel="noopener noreferrer">
+                  {item.title}
+                </a>
+              ) : (
+                item.title
+              )}
+            </p>
+            <p>
+              {item.kind}, {item.outlet}
+              {item.year ? `, ${item.year}` : ''}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

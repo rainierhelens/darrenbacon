@@ -1,0 +1,165 @@
+---
+import NextLayout from '../../../layouts/NextLayout.astro';
+import ResponsiveImage from '../../../components/ResponsiveImage.astro';
+import MediaGallery from '../../../components/MediaGallery.astro';
+import VideoEmbed from '../../../components/VideoEmbed.astro';
+import NextSnapshot from '../../../components/next/NextSnapshot.astro';
+import NextEnd from '../../../components/next/NextEnd.astro';
+import { deadropArtDirection } from '../../../data/art-direction/deadrop';
+
+const {
+  title,
+  studio,
+  role,
+  year,
+  credit,
+  hero,
+  summary,
+  intro,
+  founding,
+  liveEventsOverview,
+  styleGuide,
+  snapshots,
+  finalTrailer,
+  epilogue,
+  epilogueMedia,
+} = deadropArtDirection;
+---
+
+<NextLayout
+  title={`${title} Art Direction`}
+  description={`${summary} Art direction by Darren Bacon for ${title}.`}
+  ogImage={`https://www.darrenbacon.com${hero}`}
+>
+  <section>
+    <div class="next-case-hero">
+      <ResponsiveImage src={hero} alt="" preset="full" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="next-pad next-section">
+      <p><a class="next-link" href="/next/art-direction/">Art direction</a></p>
+      <h1 style="margin-top: 1rem">{title}</h1>
+      <p class="next-lead">{summary}</p>
+      <p class="next-meta">{role}, {studio}, {year}. {credit}.</p>
+      <nav class="next-jumps" aria-label="Snapshot timeline">
+        {snapshots.map((snapshot) => <a href={`#${snapshot.id}`}>{snapshot.numeral}</a>)}
+        <a href="#final-trailer">2024 trailer</a>
+        <a href="#studio-closure">Closure</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="next-pad next-measure next-stack">
+    {intro.map((paragraph) => <p>{paragraph}</p>)}
+  </section>
+
+  <section class="next-pad next-section">
+    <h2>{founding.title}</h2>
+    {founding.paragraphs.map((paragraph) => <p class="next-measure next-kicker-free">{paragraph}</p>)}
+    <ul class="next-list">
+      {founding.pillars.map((pillar) => <li>{pillar}</li>)}
+    </ul>
+  </section>
+
+  <section class="next-pad next-section">
+    <h2>DEADROP visual language</h2>
+    <div class="next-measure next-stack">
+      <p>
+        Before sectors scaled, the Maker Art Style Guide codified the Refiner State look: palette,
+        material language, faction tone, and prop vocabulary for a game that had to read clearly
+        from firing range distance to Cold Storage extraction chaos.
+      </p>
+      <p>
+        The guide anchored cross-discipline reviews. Environment, character, weapon, and UI teams
+        shared one reference for neon-noir contrast, industrial grime, and retro-future typography.
+      </p>
+      <p>
+        As Snapshots progressed from Hideout to Sector 3, the style guide evolved with them. Each
+        milestone added real production constraints that theory alone could not predict.
+      </p>
+      <p>
+        <a class="next-link" href="/next/concept/deadrop/">View DEADROP concept art</a>
+      </p>
+    </div>
+    <div class="next-plain">
+      <ResponsiveImage src={styleGuide} alt="DEADROP Maker Art Style Guide" preset="wide" class="w-full" />
+    </div>
+  </section>
+
+  <section class="next-pad next-section">
+    <h2>Los Angeles, Dallas, Las Vegas</h2>
+    <p class="next-measure next-kicker-free">
+      Three cities hosted DEADROP's biggest beats. Each was tied to a Snapshot milestone and the
+      studio's promise to show work in public, not just in trailers.
+    </p>
+    {
+      liveEventsOverview.map((event) => (
+        <div class="next-plain">
+          <h3>{event.title}</h3>
+          <p class="next-kicker-free">
+            {event.location}. {event.date}
+          </p>
+          <p class="next-kicker-free">{event.description}</p>
+          {event.href && (
+            <p class="next-kicker-free">
+              <a class="next-link" href={event.href} target="_blank" rel="noopener noreferrer">
+                External coverage
+              </a>
+            </p>
+          )}
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="next-pad next-section">
+    <h2>Snapshots I through VII</h2>
+    <p class="next-measure next-kicker-free">
+      Seven major playable milestones, from the first assault rifle in three firing ranges through
+      Cleaners, Midnight Ride, and the 2024 showcase trailer.
+    </p>
+  </section>
+
+  {snapshots.map((snapshot) => <NextSnapshot snapshot={snapshot} />)}
+
+  <section id="final-trailer" class="next-pad next-section">
+    <h2>{finalTrailer.title}</h2>
+    <p class="next-meta">{finalTrailer.subtitle}</p>
+    <div class="next-measure next-stack">
+      <p>{finalTrailer.description}</p>
+      {finalTrailer.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <div class="next-plain">
+      <VideoEmbed
+        title={finalTrailer.title}
+        description="Final 2024 DEADROP trailer. In-engine footage captured and art-directed for marketing."
+        youtubeId={finalTrailer.youtubeId}
+        url={finalTrailer.url}
+        featured={true}
+      />
+    </div>
+  </section>
+
+  <section id="studio-closure" class="next-pad next-section">
+    <h2>{epilogue.title}</h2>
+    {epilogue.paragraphs.map((paragraph) => <p class="next-measure next-kicker-free">{paragraph}</p>)}
+    {
+      epilogueMedia.length > 0 && (
+        <div class="next-plain">
+          <MediaGallery
+            items={epilogueMedia}
+            altPrefix="DEADROP studio closure"
+            groupId="deadrop-studio-closure"
+            layout="wide"
+          />
+        </div>
+      )
+    }
+  </section>
+
+  <NextEnd
+    links={[
+      { href: '/next/art-direction/halo/', label: 'Halo Infinite art direction' },
+      { href: '/next/art-direction/', label: 'All art direction' },
+    ]}
+  />
+</NextLayout>

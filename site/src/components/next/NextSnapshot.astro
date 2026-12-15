@@ -1,0 +1,123 @@
+---
+import type { SnapshotEntry } from '../../data/art-direction/deadrop';
+import MediaGallery from '../MediaGallery.astro';
+import VideoEmbed from '../VideoEmbed.astro';
+
+interface Props {
+  snapshot: SnapshotEntry;
+}
+
+const { snapshot } = Astro.props;
+const sections =
+  snapshot.mediaSections?.filter(
+    (section) => section.media.length > 0 || (section.beforeAfter && section.beforeAfter.media.length > 0),
+  ) ?? [];
+---
+
+<section id={snapshot.id} class="next-pad next-snapshot">
+  <aside class="next-snapshot-aside">
+    <h2>Snapshot {snapshot.numeral}</h2>
+    <p>{snapshot.build}</p>
+    <p>{snapshot.released}</p>
+  </aside>
+
+  <div>
+    <p class="next-lead" style="margin-top: 0">{snapshot.summary}</p>
+    <div class="next-stack">
+      {snapshot.story.map((paragraph) => <p class="next-kicker-free">{paragraph}</p>)}
+    </div>
+
+    {
+      snapshot.liveEvent && (
+        <div class="next-plain">
+          <h3>{snapshot.liveEvent.title}</h3>
+          <p class="next-kicker-free">
+            {snapshot.liveEvent.location}. {snapshot.liveEvent.date}
+          </p>
+          <p class="next-kicker-free">{snapshot.liveEvent.description}</p>
+          {snapshot.liveEvent.href && (
+            <p class="next-kicker-free">
+              <a class="next-link" href={snapshot.liveEvent.href} target="_blank" rel="noopener noreferrer">
+                Read coverage
+              </a>
+            </p>
+          )}
+        </div>
+      )
+    }
+
+    {
+      snapshot.video && (
+        <div class="next-plain">
+          <h3>Trailer</h3>
+          <div class="next-kicker-free">
+            <VideoEmbed {...snapshot.video} />
+          </div>
+        </div>
+      )
+    }
+
+    <div class="next-plain">
+      <h3>What shipped</h3>
+      <ul class="next-list">
+        {snapshot.highlights.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+
+    {
+      snapshot.artDirection && (
+        <div class="next-plain">
+          <h3>Art direction focus</h3>
+          <ul class="next-list">
+            {snapshot.artDirection.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      )
+    }
+
+    {
+      sections.length > 0 ? (
+        <div class="next-plain">
+          {sections.map((section, sectionIndex) => (
+            <div class="next-plain">
+              <h3>{section.title}</h3>
+              {section.media.length > 0 && (
+                <div class="next-kicker-free">
+                  <MediaGallery
+                    items={section.media}
+                    altPrefix={`Snapshot ${snapshot.numeral}: ${section.title}`}
+                    groupId={`deadrop-${snapshot.id}-${sectionIndex}`}
+                    layout={section.layout ?? snapshot.galleryLayout}
+                  />
+                </div>
+              )}
+              {section.beforeAfter && section.beforeAfter.media.length > 0 && (
+                <div class="next-plain">
+                  <h3>{section.beforeAfter.title}</h3>
+                  {section.beforeAfter.description && <p class="next-kicker-free">{section.beforeAfter.description}</p>}
+                  <div class="next-kicker-free">
+                    <MediaGallery
+                      items={section.beforeAfter.media}
+                      altPrefix={`Snapshot ${snapshot.numeral}: ${section.title}, before and after`}
+                      groupId={`deadrop-${snapshot.id}-${sectionIndex}-before-after`}
+                      layout="wide"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="next-plain">
+          <MediaGallery
+            items={snapshot.media}
+            altPrefix={`Snapshot ${snapshot.numeral}`}
+            groupId={`deadrop-${snapshot.id}`}
+            layout={snapshot.galleryLayout}
+          />
+        </div>
+      )
+    }
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+import type { MarathonSeason } from '../../data/art-direction/marathon';
+import MediaGallery from '../MediaGallery.astro';
+
+interface Props {
+  season: MarathonSeason;
+}
+
+const { season } = Astro.props;
+const categories = season.categories.filter((category) =>
+  category.subsections.some((section) => section.media.length > 0),
+);
+---
+
+<section id={season.id} class="next-pad next-snapshot">
+  <aside class="next-snapshot-aside">
+    <h2>Season {season.label}</h2>
+    {season.period && <p>{season.period}</p>}
+  </aside>
+  <div>
+    <p class="next-lead" style="margin-top: 0">{season.summary}</p>
+    <div class="next-stack">
+      {season.story.map((paragraph) => <p class="next-kicker-free">{paragraph}</p>)}
+    </div>
+
+    {
+      categories.map((category, categoryIndex) => {
+        const sections = category.subsections.filter((section) => section.media.length > 0);
+        return (
+          <div class="next-plain">
+            <h3>{category.title}</h3>
+            {category.description && <p class="next-kicker-free">{category.description}</p>}
+            <div class="next-plain">
+              {sections.map((section, sectionIndex) => (
+                <div class="next-plain">
+                  {sections.length > 1 && <h3>{section.title}</h3>}
+                  <MediaGallery
+                    items={section.media}
+                    altPrefix={`Season ${season.label}: ${section.title}`}
+                    groupId={`marathon-${season.id}-${categoryIndex}-${sectionIndex}`}
+                    layout={section.layout ?? category.layout}
+                    autoplayMuted
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
+</section>

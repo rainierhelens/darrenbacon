@@ -1,0 +1,22 @@
+---
+import { site } from '../../data/site';
+import { nextContactHref, nextNav } from '../../data/next';
+
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+---
+
+<header class="next-header next-chrome">
+  <div class="next-header-inner">
+    <a href="/next/" class="next-wordmark">{site.name}</a>
+    <nav class="next-nav" aria-label="Next version">
+      {
+        nextNav.map((item) => (
+          <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+      <a class="next-button" href={nextContactHref}>Contact</a>
+    </nav>
+  </div>
+</header>

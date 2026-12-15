@@ -1,0 +1,94 @@
+---
+import NextLayout from '../../layouts/NextLayout.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import NextProject from '../../components/next/NextProject.astro';
+import NextEnd from '../../components/next/NextEnd.astro';
+import { conceptGalleries } from '../../data/site';
+import { credentialStudios, featuredRecommendation } from '../../data/leadership';
+import { haloArtDirection } from '../../data/art-direction/halo';
+import { deadropArtDirection } from '../../data/art-direction/deadrop';
+import { marathonArtDirection } from '../../data/art-direction/marathon';
+import { marathonCaseStudyVisible } from '../../config/features';
+import { press } from '../../data/press';
+import { publications } from '../../data/publications';
+import { joinList, nextHome, nextHomeStill } from '../../data/next';
+
+const halo = conceptGalleries.find((gallery) => gallery.slug === 'halo');
+const deadrop = conceptGalleries.find((gallery) => gallery.slug === 'deadrop');
+const gdcTalks = press.filter((item) => item.outlet.includes('GDC')).length;
+const bookCount = publications.length;
+const pressOutlets = [
+  ...new Set(press.filter((item) => !item.outlet.includes('GDC')).map((item) => item.outlet)),
+];
+const proof = `Studios include ${joinList(credentialStudios.map((studio) => studio.name))}, with ${gdcTalks} GDC talks, ${bookCount} published art books, and features in ${joinList(pressOutlets)}.`;
+
+const projects = [
+  halo && {
+    title: 'Halo Infinite',
+    image: haloArtDirection.hero,
+    text: halo.whyItMattered,
+    href: '/next/art-direction/halo/',
+  },
+  deadrop && {
+    title: 'DEADROP',
+    image: deadropArtDirection.hero,
+    text: deadrop.whyItMattered,
+    href: '/next/art-direction/deadrop/',
+  },
+  marathonCaseStudyVisible && {
+    title: 'Marathon',
+    image: marathonArtDirection.hero,
+    text: marathonArtDirection.summary,
+    href: '/next/art-direction/marathon/',
+  },
+].filter((project): project is { title: string; image: string; text: string; href: string } => Boolean(project));
+---
+
+<NextLayout title="Darren Bacon" description={nextHome.lead}>
+  <section class="next-hero">
+    <div class="next-hero-media">
+      <ResponsiveImage
+        src={nextHomeStill}
+        alt=""
+        preset="full"
+        class="h-full w-full object-cover"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="next-hero-shade"></div>
+    <div class="next-hero-copy">
+      <h1>{nextHome.headline}</h1>
+      <p class="next-lead">{nextHome.lead}</p>
+      <a class="next-button" href="/next/contact/">Start a conversation</a>
+    </div>
+  </section>
+
+  <section class="next-pad next-section">
+    {
+      projects.map((project, index) => (
+        <NextProject
+          title={project.title}
+          image={project.image}
+          imageAlt={`${project.title} art direction`}
+          text={project.text}
+          href={project.href}
+          linkLabel="Read the case study"
+          flip={index % 2 === 1}
+        />
+      ))
+    }
+  </section>
+
+  <section class="next-pad next-section">
+    <figure class="next-quote">
+      <p>&ldquo;{featuredRecommendation.shortQuote}&rdquo;</p>
+      <figcaption>
+        {featuredRecommendation.name}. {featuredRecommendation.title}
+      </figcaption>
+    </figure>
+    <p class="next-note" style="margin-top: 2.5rem">{proof}</p>
+  </section>
+
+  <NextEnd />
+</NextLayout>

@@ -1,0 +1,45 @@
+---
+import ResponsiveImage from '../ResponsiveImage.astro';
+import { publications } from '../../data/publications';
+
+const coverUrl = (image: string) => `/images/book_publications/${encodeURIComponent(image)}`;
+---
+
+{
+  publications.length > 0 && (
+    <section class="next-pad next-section">
+      <h2>Publications</h2>
+      <p class="next-note" style="margin-top: 0.8rem">
+        Featured and contributing artist across official art books for Halo, Destiny, and Star Wars,
+        plus design-industry titles from Design Studio Press.
+      </p>
+      <ul class="next-books">
+        {publications.map((item) => {
+          const Tag = item.href ? 'a' : 'div';
+          return (
+            <li>
+              <Tag
+                {...(item.href ? { href: item.href, target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
+                <figure>
+                  <ResponsiveImage
+                    src={coverUrl(item.image)}
+                    alt={`${item.title} cover`}
+                    preset="gridContained"
+                    class="h-full w-full object-contain"
+                  />
+                  <figcaption>
+                    {item.title}
+                    <span>
+                      {item.role}, {item.publisher}, {item.year}
+                    </span>
+                  </figcaption>
+                </figure>
+              </Tag>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )
+}

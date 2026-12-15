@@ -1,0 +1,200 @@
+---
+import NextLayout from '../../layouts/NextLayout.astro';
+import NextEnd from '../../components/next/NextEnd.astro';
+import NextPublications from '../../components/next/NextPublications.astro';
+import NextPress from '../../components/next/NextPress.astro';
+import { experience, shippedGames } from '../../data/credits';
+import {
+  careerSpine,
+  leadershipPhilosophy,
+  leadershipCredentials,
+  featuredRecommendation,
+} from '../../data/leadership';
+import { posterFor } from '../../lib/derived-media';
+import { nextAbout } from '../../data/next';
+
+const reelVideo = '/images/about/darren-bacon-about.mp4';
+---
+
+<NextLayout
+  title="About"
+  description="Darren Bacon, art director leading art teams and franchise visual strategy across Halo, Destiny, and Marathon."
+>
+  <section class="next-pad next-section next-about-grid">
+    <div>
+      <h1>Darren Bacon</h1>
+      <div class="next-measure next-stack">
+        {nextAbout.paragraphs.map((paragraph) => <p class="next-kicker-free">{paragraph}</p>)}
+      </div>
+      <p class="next-kicker-free">
+        <a class="next-link" href="https://www.linkedin.com/in/darrenbacon/" target="_blank" rel="noopener noreferrer">
+          LinkedIn profile
+        </a>
+      </p>
+    </div>
+    <div>
+      <div class="next-reel">
+        <video
+          class="about-reel"
+          src={reelVideo}
+          poster={posterFor(reelVideo)}
+          muted
+          loop
+          playsinline
+          controls
+          preload="auto"
+          autoplay
+          aria-label="Darren Bacon, career and craft reel"
+        >
+        </video>
+        <button type="button" id="about-reel-sound" class="next-text-button">Watch with sound</button>
+      </div>
+      <p class="next-kicker-free" style="margin-top: 0.7rem">
+        <a class="next-link" href="https://www.instagram.com/reel/DNeYEwRSLZd/" target="_blank" rel="noopener noreferrer">
+          View this reel on Instagram
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="next-pad next-section">
+    <figure class="next-quote">
+      <p>&ldquo;{featuredRecommendation.quote}&rdquo;</p>
+      <figcaption>
+        {featuredRecommendation.name}. {featuredRecommendation.title}
+        <br />
+        {featuredRecommendation.context}
+        <br />
+        <a class="next-link" href={featuredRecommendation.letterHref} target="_blank" rel="noopener noreferrer">
+          Read the full letter
+        </a>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="next-pad next-section">
+    <h2>How I lead</h2>
+    {
+      leadershipPhilosophy.map((item) => (
+        <div class="next-plain">
+          <h3>{item.title}</h3>
+          <p class="next-kicker-free">{item.body}</p>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="next-pad next-section">
+    <h2>Leadership credentials</h2>
+    <ul class="next-jobs">
+      {
+        leadershipCredentials.map((cred) => (
+          <li>
+            <strong>{cred.title}</strong>
+            <p class="next-kicker-free">
+              {cred.issuer}
+              {cred.year ? `, ${cred.year}` : ''}
+              {cred.note ? `. ${cred.note}` : ''}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="next-pad next-section">
+    <h2>Shipped games</h2>
+    <div style="overflow-x: auto">
+      <table class="next-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Platform</th>
+            <th>Year</th>
+            <th>Credit</th>
+            <th>Company</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            shippedGames.map((game) => (
+              <tr>
+                <td>
+                  <a class="next-link" href={game.href} target="_blank" rel="noopener noreferrer">
+                    {game.title}
+                  </a>
+                </td>
+                <td>{game.platform}</td>
+                <td>{game.year}</td>
+                <td>{game.credit}</td>
+                <td>{game.company}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="next-pad next-section">
+    <h2>Career</h2>
+    <ol class="next-career">
+      {
+        careerSpine.map((beat) => (
+          <li>
+            <span class="next-career-period">{beat.period}</span>
+            <strong>
+              {beat.studio}. {beat.focus}
+            </strong>
+            <p class="next-kicker-free">{beat.note}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="next-pad next-section">
+    <h2>Experience</h2>
+    <ul class="next-jobs">
+      {
+        experience.map((job) => (
+          <li>
+            <strong>{job.role}</strong>
+            <p class="next-career-period">{job.period}</p>
+            <p class="next-kicker-free">{job.summary}</p>
+            {'shipped' in job && job.shipped && (
+              <p class="next-kicker-free">Shipped: {job.shipped.join(', ')}</p>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <NextPublications />
+  <NextPress />
+  <NextEnd links={[{ href: '/next/brief/', label: 'Leadership brief' }]} />
+</NextLayout>
+
+<script>
+  function initReelSound() {
+    const video = document.querySelector<HTMLVideoElement>('.about-reel');
+    const btn = document.getElementById('about-reel-sound');
+    if (!video || !btn) return;
+
+    btn.onclick = () => {
+      video.muted = false;
+      video.defaultMuted = false;
+      video.volume = 1;
+      video.currentTime = 0;
+      void video.play().catch(() => {});
+      btn.classList.add('hidden');
+    };
+
+    video.addEventListener('volumechange', () => {
+      btn.classList.toggle('hidden', !video.muted && video.volume > 0);
+    });
+  }
+
+  initReelSound();
+</script>

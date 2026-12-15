@@ -1,0 +1,22 @@
+---
+import { site, socialLinks } from '../../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="next-footer next-chrome">
+  <div class="next-footer-inner">
+    <p>&copy; {site.name}, {year}</p>
+    <div class="next-footer-links">
+      {
+        socialLinks.map((link) => (
+          <a href={link.href} target="_blank" rel="noopener noreferrer">
+            {link.label}
+          </a>
+        ))
+      }
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <a href="/">Shipped site</a>
+    </div>
+  </div>
+</footer>

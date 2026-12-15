@@ -1,0 +1,49 @@
+---
+import NextLayout from '../../../layouts/NextLayout.astro';
+import Gallery from '../../../components/Gallery.astro';
+import NextEnd from '../../../components/next/NextEnd.astro';
+import { conceptGalleries, galleryKeyMap } from '../../../data/site';
+import galleries from '../../../data/galleries.json';
+
+export function getStaticPaths() {
+  return conceptGalleries.map((gallery) => ({
+    params: { gallery: gallery.slug },
+  }));
+}
+
+const { gallery: slug } = Astro.params;
+const meta = conceptGalleries.find((item) => item.slug === slug);
+const galleryKey = galleryKeyMap[slug ?? ''];
+const images = galleryKey ? galleries[galleryKey as keyof typeof galleries] ?? [] : [];
+
+if (!meta) {
+  return Astro.redirect('/next/concept/');
+}
+---
+
+<NextLayout
+  title={`${meta.label} Concept Art`}
+  description={`${meta.description} Concept art by Darren Bacon.`}
+  ogImage={`https://www.darrenbacon.com${meta.preview}`}
+>
+  <section class="next-pad next-section">
+    <p><a class="next-link" href="/next/concept/">All galleries</a></p>
+    <h1 style="margin-top: 1rem">{meta.label}</h1>
+    <p class="next-meta">{meta.role}, {meta.period}.</p>
+    <p class="next-lead">{meta.whyItMattered}</p>
+    <nav class="next-jumps" aria-label="Galleries">
+      {
+        conceptGalleries.map((item) =>
+          item.slug === slug ? (
+            <span>{item.label}</span>
+          ) : (
+            <a href={`/next/concept/${item.slug}/`}>{item.label}</a>
+          ),
+        )
+      }
+    </nav>
+  </section>
+
+  <Gallery images={images} altPrefix={`${meta.label} concept art`} />
+  <NextEnd links={[{ href: '/next/concept/', label: 'All galleries' }]} />
+</NextLayout>

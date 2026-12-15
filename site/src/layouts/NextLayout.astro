@@ -1,0 +1,93 @@
+---
+import '@fontsource/source-serif-4/latin-500.css';
+import '@fontsource/source-sans-3/latin-400.css';
+import '@fontsource/source-sans-3/latin-600.css';
+import '../styles/global.css';
+import '../styles/next.css';
+import { getImage } from 'astro:assets';
+import { resolveImage } from '../lib/responsive-images';
+import NextHeader from '../components/next/NextHeader.astro';
+import NextFooter from '../components/next/NextFooter.astro';
+import SiteLightbox from '../components/SiteLightbox.astro';
+import Analytics from '../components/Analytics.astro';
+import { site, socialLinks } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = site.name,
+  description = site.description,
+  ogImage = `${site.url}/images/OG-image.jpg`,
+} = Astro.props;
+
+const pageTitle = title === site.name ? `${site.name} (next)` : `${title} | ${site.name}`;
+
+const pathname = Astro.url.pathname;
+const canonicalPath =
+  pathname === '/' || pathname.endsWith('/') || /\.[a-z0-9]+$/i.test(pathname)
+    ? pathname
+    : `${pathname}/`;
+const canonicalUrl = new URL(canonicalPath, site.url).href;
+
+const OG_WIDTH = 1200;
+const OG_HEIGHT = 630;
+const ogSource = ogImage.startsWith(site.url) ? resolveImage(ogImage.slice(site.url.length)) : undefined;
+const ogResized = ogSource
+  ? await getImage({ src: ogSource, width: OG_WIDTH, height: OG_HEIGHT, fit: 'cover', format: 'jpg', quality: 82 })
+  : undefined;
+const ogImageUrl = ogResized ? new URL(ogResized.src, site.url).href : ogImage;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.jobTitle,
+  description: site.description,
+  url: site.url,
+  email: `mailto:${site.email}`,
+  sameAs: socialLinks.map((link) => link.href),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    {ogResized && <meta property="og:image:width" content={String(OG_WIDTH)} />}
+    {ogResized && <meta property="og:image:height" content={String(OG_HEIGHT)} />}
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <title>{pageTitle}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <Analytics />
+  </head>
+  <body class="next-root min-h-screen">
+    <NextHeader />
+    <main>
+      <slot />
+    </main>
+    <NextFooter />
+    <SiteLightbox />
+    <script src="../scripts/mutedAutoplay.ts"></script>
+  </body>
+</html>

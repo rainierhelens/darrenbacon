@@ -1,0 +1,64 @@
+---
+import NextLayout from '../../../layouts/NextLayout.astro';
+import ResponsiveImage from '../../../components/ResponsiveImage.astro';
+import NextSeason from '../../../components/next/NextSeason.astro';
+import NextEnd from '../../../components/next/NextEnd.astro';
+import { marathonCaseStudyVisible } from '../../../config/features';
+import { marathonArtDirection } from '../../../data/art-direction/marathon';
+
+if (!marathonCaseStudyVisible) {
+  return Astro.redirect('/next/art-direction/');
+}
+
+const { title, studio, role, year, credit, hero, summary, intro, approach, seasons } = marathonArtDirection;
+---
+
+<NextLayout
+  title={`${title} Art Direction`}
+  description={`${summary} Art direction by Darren Bacon for ${title}.`}
+  ogImage={`https://www.darrenbacon.com${hero}`}
+>
+  <section>
+    <div class="next-case-hero">
+      <ResponsiveImage src={hero} alt="" preset="full" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="next-pad next-section">
+      <p><a class="next-link" href="/next/art-direction/">Art direction</a></p>
+      <h1 style="margin-top: 1rem">{title}</h1>
+      <p class="next-lead">{summary}</p>
+      <p class="next-meta">{role}, {studio}, {year}. {credit}.</p>
+      <nav class="next-jumps" aria-label="Season navigation">
+        {seasons.map((season) => <a href={`#${season.id}`}>Season {season.label}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <section class="next-pad next-measure next-stack">
+    {intro.filter((paragraph) => paragraph.trim()).map((paragraph) => <p>{paragraph}</p>)}
+  </section>
+
+  <section class="next-pad next-section">
+    <h2>{approach.title}</h2>
+    {approach.paragraphs.map((paragraph) => <p class="next-measure next-kicker-free">{paragraph}</p>)}
+    <ul class="next-list">
+      {approach.pillars.map((pillar) => <li>{pillar}</li>)}
+    </ul>
+  </section>
+
+  <section class="next-pad next-section">
+    <h2>Seasonal planning and thematic development</h2>
+    <p class="next-measure next-kicker-free">
+      Two seasons of commerce and earnable content, organized by Runners and Battle Pass first,
+      with supporting tchotchkes and weapon lines below.
+    </p>
+  </section>
+
+  {seasons.map((season) => <NextSeason season={season} />)}
+
+  <NextEnd
+    links={[
+      { href: '/next/art-direction/deadrop/', label: 'DEADROP art direction' },
+      { href: '/next/art-direction/', label: 'All art direction' },
+    ]}
+  />
+</NextLayout>
