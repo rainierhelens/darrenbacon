@@ -8,7 +8,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SiteLightbox from '../components/SiteLightbox.astro';
 import Analytics from '../components/Analytics.astro';
-import { site, socialLinks } from '../data/site';
+import { profileLinks, site, socialLinks } from '../data/site';
 
 interface Props {
   title?: string;
@@ -22,7 +22,7 @@ const {
   ogImage = `${site.url}/images/OG-image.jpg`,
 } = Astro.props;
 
-const pageTitle = title === site.name ? site.name : `${title} | ${site.name}`;
+const pageTitle = title === site.name ? `${site.name}, ${site.jobTitle}` : `${title} | ${site.name}`;
 
 const pathname = Astro.url.pathname;
 const canonicalPath =
@@ -48,8 +48,9 @@ const personSchema = {
   jobTitle: site.jobTitle,
   description: site.description,
   url: site.url,
+  image: new URL(site.portrait, site.url).href,
   email: `mailto:${site.email}`,
-  sameAs: socialLinks.map((link) => link.href),
+  sameAs: [...socialLinks.map((link) => link.href), ...profileLinks],
   knowsAbout: [
     'Art direction',
     'Game development',
