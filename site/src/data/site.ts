@@ -1,12 +1,12 @@
 export const site = {
   name: 'Darren Bacon',
-  tagline: 'Creative Director / Art Director',
+  tagline: 'Art Director',
   email: 'darren@darrenbacon.com',
   url: 'https://www.darrenbacon.com',
   handle: '@artofbacon',
   description:
-    'Creative director and art director shaping franchise visual strategy at scale, from Halo and Destiny to Marathon. Leading art teams and stewarding beloved game worlds from vision through live operations.',
-  jobTitle: 'Creative Director / Art Director',
+    'Art director shaping franchise visual strategy at scale, from Halo and Destiny to Marathon. Leading art teams and stewarding beloved game worlds from vision through live operations.',
+  jobTitle: 'Art Director',
 } as const;
 
 /** Homepage hero background rotation — add or reorder paths to change the slideshow. */
