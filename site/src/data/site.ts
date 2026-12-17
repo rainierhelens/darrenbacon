@@ -1,13 +1,17 @@
 export const site = {
   name: 'Darren Bacon',
-  tagline: 'Creative Director / Art Director',
+  tagline: 'Art Director',
   email: 'darren@darrenbacon.com',
   url: 'https://www.darrenbacon.com',
   handle: '@artofbacon',
   description:
-    'Creative director and art director shaping franchise visual strategy at scale, from Halo and Destiny to Marathon. Leading art teams and stewarding beloved game worlds from vision through live operations.',
-  jobTitle: 'Creative Director / Art Director',
+    'Art director shaping franchise visual strategy at scale, from Halo and Destiny to Marathon. Leading art teams and stewarding beloved game worlds from vision through live operations.',
+  jobTitle: 'Art Director',
+  portrait: '/images/about/darren-bacon.png',
 } as const;
+
+/** Off-site profiles for Person schema. Kept out of the footer link row. */
+export const profileLinks = ['https://www.mobygames.com/person/310938/darren-bacon/'] as const;
 
 /** Homepage hero background rotation — add or reorder paths to change the slideshow. */
 export const heroBackgrounds = [
