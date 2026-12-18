@@ -52,9 +52,11 @@ function stripPrivateImages() {
 export default defineConfig({
   site: SITE,
   // Canonical URLs use a trailing slash. GitHub Pages already 301s /page → /page/
-  // for directory output. Do not add Astro `redirects` for those aliases — they
-  // overwrite path/index.html with a self-redirect. Slashless .html aliases are
-  // written after the build (see scripts/write-slash-redirects.mjs).
+  // for directory output, but it cannot 301 an arbitrary path such as /about.html.
+  // Do not add Astro `redirects` for slashless aliases — they overwrite
+  // path/index.html with a self-redirect. Those aliases and the retired root
+  // HTML pages are written after the build as 0-second meta-refresh documents
+  // (see scripts/write-slash-redirects.mjs), which Google treats as permanent.
   trailingSlash: 'always',
   build: {
     format: 'directory',
