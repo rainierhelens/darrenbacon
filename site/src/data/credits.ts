@@ -1,7 +1,7 @@
 export const shippedGames = [
   { title: 'Marathon', platform: 'PlayStation / Xbox / Windows', year: '2026', credit: 'Commerce & Events Art Lead', company: 'Bungie / Sony', href: 'https://www.mobygames.com/person/310938/darren-bacon/' },
   { title: 'Halo Infinite - Multiplayer', platform: 'Xbox Series / Windows', year: '2021', credit: 'Art Director', company: '343 Industries / Microsoft', href: 'https://www.mobygames.com/game/175521/halo-infinite-multiplayer/' },
-  { title: 'Halo Infinite - Campaign', platform: 'Xbox Series / Windows', year: '2021', credit: 'Art Director', company: '343 Industries / Microsoft', href: 'https://www.mobygames.com/game/176543/halo-infinite-campaign/' },
+  { title: 'Halo Infinite - Campaign', platform: 'Xbox Series / Windows', year: '2021', credit: 'Associate Art Director', company: '343 Industries / Microsoft', href: 'https://www.mobygames.com/game/176543/halo-infinite-campaign/' },
   { title: 'Halo: Fireteam Raven', platform: 'Arcade', year: '2018', credit: 'Special Thanks', company: '343 Industries / Microsoft', href: 'https://www.mobygames.com/game/112604/halo-fireteam-raven/' },
   { title: 'Reaping Rewards', platform: 'Oculus Rift / SteamVR', year: '2017', credit: 'Concept Artist', company: 'Limitless Ltd', href: 'https://store.steampowered.com/app/563470/Reaping_Rewards/' },
   { title: 'Halo 5: Forge', platform: 'Windows', year: '2016', credit: 'Concept Art Lead', company: '343 Industries / Microsoft', href: 'https://www.mobygames.com/game/80652/halo-5-forge/' },
