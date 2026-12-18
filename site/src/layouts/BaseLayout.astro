@@ -51,6 +51,13 @@ type PressSubject =
       organizer: { '@type': 'Organization'; name: string };
     }
   | {
+      '@type': 'PodcastEpisode';
+      name: string;
+      url: string;
+      datePublished?: string;
+      publisher: { '@type': 'Organization'; name: string };
+    }
+  | {
       '@type': 'Article';
       headline: string;
       url: string;
@@ -60,7 +67,7 @@ type PressSubject =
 
 const subjectOf: PressSubject[] = press.flatMap((item): PressSubject[] => {
   if (!item.href) return [];
-  if (item.outlet.includes('GDC')) {
+  if (item.format === 'talk' || item.outlet.includes('GDC')) {
     return [
       {
         '@type': 'Event',
@@ -68,6 +75,17 @@ const subjectOf: PressSubject[] = press.flatMap((item): PressSubject[] => {
         url: item.href,
         startDate: item.year,
         organizer: { '@type': 'Organization', name: 'Game Developers Conference' },
+      },
+    ];
+  }
+  if (item.format === 'podcast') {
+    return [
+      {
+        '@type': 'PodcastEpisode',
+        name: item.title,
+        url: item.href,
+        datePublished: item.year,
+        publisher: { '@type': 'Organization', name: item.outlet },
       },
     ];
   }
