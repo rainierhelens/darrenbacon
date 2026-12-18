@@ -10,8 +10,15 @@ export const site = {
   portrait: '/images/about/darren-bacon.png',
 } as const;
 
-/** Off-site profiles for Person schema. Kept out of the footer link row. */
-export const profileLinks = ['https://www.mobygames.com/person/310938/darren-bacon/'] as const;
+/**
+ * Off-site profiles for Person schema that are not already in the footer.
+ * MobyGames, IMDb, and the personal YouTube channel stay out of that row.
+ */
+export const profileLinks = [
+  'https://www.mobygames.com/person/310938/darren-bacon/',
+  'https://www.imdb.com/name/nm3571046/',
+  'https://www.youtube.com/@artofbacon',
+] as const;
 
 /** Homepage hero background rotation — add or reorder paths to change the slideshow. */
 export const heroBackgrounds = [
@@ -41,6 +48,37 @@ export const socialLinks = [
   { label: 'YouTube', href: 'https://www.youtube.com/conceptdepartment' },
   { label: 'X', href: 'https://x.com/artofbacon' },
 ] as const;
+
+const linkedInProfile = 'https://www.linkedin.com/in/darrenbacon';
+
+function sameAsKey(href: string): string {
+  const trimmed = href.replace(/\/+$/, '');
+  return trimmed === linkedInProfile ? linkedInProfile : trimmed.toLowerCase();
+}
+
+/**
+ * Person.sameAs. Official profiles come first, then any other footer links,
+ * with one URL per profile. LinkedIn is the no-trailing-slash form.
+ */
+export const personSameAs: readonly string[] = (() => {
+  const artstation = socialLinks.find((link) => link.label === 'ArtStation')?.href;
+  const ordered = [
+    linkedInProfile,
+    ...(artstation ? [artstation] : []),
+    ...profileLinks,
+    ...socialLinks.map((link) => link.href),
+  ];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const href of ordered) {
+    const url = sameAsKey(href) === linkedInProfile ? linkedInProfile : href;
+    const key = sameAsKey(url);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(url);
+  }
+  return out;
+})();
 
 export const conceptGalleries = [
   {

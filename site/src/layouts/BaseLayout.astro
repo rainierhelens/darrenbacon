@@ -9,7 +9,7 @@ import Footer from '../components/Footer.astro';
 import SiteLightbox from '../components/SiteLightbox.astro';
 import Analytics from '../components/Analytics.astro';
 import { press } from '../data/press';
-import { profileLinks, site, socialLinks } from '../data/site';
+import { personSameAs, site } from '../data/site';
 
 interface Props {
   title?: string;
@@ -91,7 +91,7 @@ const personSchema = {
   url: site.url,
   image: new URL(site.portrait, site.url).href,
   email: `mailto:${site.email}`,
-  sameAs: [...socialLinks.map((link) => link.href), ...profileLinks],
+  sameAs: personSameAs,
   subjectOf,
   knowsAbout: [
     'Art direction',
