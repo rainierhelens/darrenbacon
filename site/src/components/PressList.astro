@@ -120,9 +120,12 @@ const formatMediaTone: Record<PressFormat, string> = {
                   {item.image ? (
                     <ResponsiveImage
                       src={imageUrl(item.image)}
-                      alt=""
+                      alt={`${item.outlet} preview`}
                       preset="gridContained"
-                      class="h-full w-full object-cover object-center transition duration-700 group-hover:scale-105"
+                      class:list={[
+                        'h-full w-full object-center transition duration-700 group-hover:scale-105',
+                        item.imageFit === 'contain' ? 'object-contain p-3' : 'object-cover',
+                      ]}
                     />
                   ) : (
                     <div class="absolute inset-0 flex flex-col justify-between p-4 pb-14 sm:p-5 sm:pb-14">
