@@ -40,6 +40,13 @@ export const press: PressItem[] = [
     href: 'https://web.archive.org/web/20150327140821/http://schedule.gdconf.com/session/killer-portfolio-or-portfolio-killer-part-2-portfolio-reviews',
   },
   {
+    title: 'World Building for Games with Darren Bacon',
+    outlet: 'Art Department Podcast',
+    kind: 'Interview',
+    year: '2025',
+    href: 'https://www.youtube.com/watch?v=OctDHjq_veY',
+  },
+  {
     title: 'Interview: Darren Bacon (pp. 34–41)',
     outlet: 'ImagineFX',
     kind: 'Interview',
