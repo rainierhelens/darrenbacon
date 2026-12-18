@@ -68,3 +68,38 @@ export const press: PressItem[] = [
     href: 'https://www.businessinsider.com/halo-5-concept-art-2015-11',
   },
 ];
+
+// Midnight Society Studio Art Director hire coverage (Feb 2022 PR blast).
+// Tracked for reference only — not rendered in Press & recognition, homepage
+// "Featured in" counts, or person schema. Original studio URL
+// midnightsociety.com/blog/darren-bacon-art-director is dead; MSN mirror holds the interview.
+export const pressTracked: PressItem[] = [
+  {
+    title: 'New Studio Art Director',
+    outlet: 'Midnight Society News',
+    kind: 'Interview',
+    year: '2022',
+    href: 'https://midnightsociety.news/intercept/our-new-studio-art-director/',
+  },
+  {
+    title: "Dr Disrespect's Midnight Society Adds Halo Veteran To The Team",
+    outlet: 'GGRecon',
+    kind: 'Feature',
+    year: '2022',
+    href: 'https://www.ggrecon.com/articles/dr-disrespects-midnight-society-adds-halo-veteran-to-the-team/',
+  },
+  {
+    title: 'Halo veteran Darren Bacon joins Midnight Society',
+    outlet: 'GINX',
+    kind: 'Feature',
+    year: '2022',
+    href: 'https://www.ginx.tv/en/halo-darren-bacon-midnight-society',
+  },
+  {
+    title: "Dr. Disrespect's Midnight Society Adds Halo Series Veteran as Studio Art Director",
+    outlet: 'Wicked Good Gaming',
+    kind: 'Feature',
+    year: '2022',
+    href: 'https://wickedgoodgaming.com/dr-disrespects-midnight-society-adds-halo-series-veteran-as-studio-art-director/',
+  },
+];
