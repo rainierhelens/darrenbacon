@@ -27,6 +27,8 @@ const ctaBackdrop = getDeadropArtDirectionImages();
 const gdcTalks = press.filter((item) => item.outlet.includes('GDC')).length;
 const bookCount = publications.length;
 const pressOutlets = [...new Set(press.filter((item) => !item.outlet.includes('GDC')).map((item) => item.outlet))];
+const featuredTalk = press.find((item) => item.year === '2026' && item.href);
+const featuredArticle = press.find((item) => item.outlet === 'Kotaku' && item.href);
 ---
 
 <BaseLayout
@@ -197,7 +199,14 @@ const pressOutlets = [...new Set(press.filter((item) => !item.outlet.includes('G
           <p class="mt-2 text-sm text-muted">Featured in {pressOutlets.join(', ')}</p>
         </div>
       </div>
-      <p class="mx-auto mt-10 max-w-3xl text-center text-sm leading-relaxed text-muted">
+      {
+        featuredTalk?.href && featuredArticle?.href && (
+          <p class="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-muted">
+            <a href={featuredTalk.href} target="_blank" rel="noopener noreferrer" class="text-fg/85 transition hover:text-accent">Killer Art Portfolio or Portfolio Killer</a>, GDC {featuredTalk.year}. Featured in <a href={featuredArticle.href} target="_blank" rel="noopener noreferrer" class="text-fg/85 transition hover:text-accent">Kotaku’s best concept art of 2015</a>. <a href="/about/#press" class="whitespace-nowrap text-fg/85 transition hover:text-accent">Full list</a>.
+          </p>
+        )
+      }
+      <p class="mx-auto mt-4 max-w-3xl text-center text-sm leading-relaxed text-muted">
         Shipped on award-winning titles:
         <span class="text-fg/85">Destiny BAFTA Best Game · Halo Infinite D.I.C.E. · Halo 5 Best Multiplayer</span>
       </p>

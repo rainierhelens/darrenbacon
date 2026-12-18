@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Publications from '../components/Publications.astro';
 import PressList from '../components/PressList.astro';
 import { experience, shippedGames } from '../data/credits';
+import { profileLinks } from '../data/site';
 import {
   careerSpine,
   leadershipPhilosophy,
@@ -260,6 +261,16 @@ const reelVideo = '/images/about/darren-bacon-about.mp4';
           </tbody>
         </table>
       </div>
+      <p class="mt-4 text-sm text-muted">
+        <a
+          href={profileLinks[0]}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition hover:text-accent"
+        >
+          Credits on MobyGames
+        </a>
+      </p>
     </div>
   </section>
 
