@@ -42,7 +42,23 @@ const ogResized = ogSource
   : undefined;
 const ogImageUrl = ogResized ? new URL(ogResized.src, site.url).href : ogImage;
 
-const subjectOf = press.flatMap((item) => {
+type PressSubject =
+  | {
+      '@type': 'Event';
+      name: string;
+      url: string;
+      startDate?: string;
+      organizer: { '@type': 'Organization'; name: string };
+    }
+  | {
+      '@type': 'Article';
+      headline: string;
+      url: string;
+      datePublished?: string;
+      publisher: { '@type': 'Organization'; name: string };
+    };
+
+const subjectOf: PressSubject[] = press.flatMap((item): PressSubject[] => {
   if (!item.href) return [];
   if (item.outlet.includes('GDC')) {
     return [
