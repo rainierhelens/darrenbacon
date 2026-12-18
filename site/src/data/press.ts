@@ -47,11 +47,19 @@ export const press: PressItem[] = [
     href: 'https://www.youtube.com/watch?v=OctDHjq_veY',
   },
   {
+    title: 'January Jottings (Halo Mythos Artist’s Corner)',
+    outlet: 'Halo Waypoint',
+    kind: 'Feature',
+    year: '2023',
+    href: 'https://www.halowaypoint.com/news/january-jottings',
+  },
+  {
+    // Jan 2019 interview and portfolio by Gary Evans. Magzter hosts the story.
     title: 'Interview: Darren Bacon (pp. 34–41)',
     outlet: 'ImagineFX',
     kind: 'Interview',
     year: '2019',
-    href: 'https://www.creativebloq.com/news/create-dynamic-game-art-with-imaginefx',
+    href: 'https://www.magzter.com/stories/Entertainment/ImagineFX/Darren-Bacon',
   },
   {
     title: 'Tilting Reality',
@@ -68,11 +76,54 @@ export const press: PressItem[] = [
     href: 'https://kotaku.com/the-best-video-game-concept-art-of-2015-1749190177',
   },
   {
-    title: 'This “Halo 5” Concept Art is Downright Gorgeous',
-    outlet: 'Tech Insider',
+    title: 'The Art Of Halo 5',
+    outlet: 'Kotaku',
+    kind: 'Feature',
+    year: '2015',
+    href: 'https://kotaku.com/the-spaceships-and-spartans-of-halo-5-1745171715',
+  },
+  {
+    // Nov 19, 2015. Canonical URL and current masthead are Business Insider.
+    title: 'This ‘Halo 5’ concept art is downright gorgeous',
+    outlet: 'Business Insider',
     kind: 'Feature',
     year: '2015',
     href: 'https://www.businessinsider.com/halo-5-concept-art-2015-11',
+  },
+  {
+    title: 'Halo 5 Concept Art Sampling Revealed',
+    outlet: 'IGN',
+    kind: 'Feature',
+    year: '2015',
+    href: 'https://www.ign.com/articles/2015/11/11/halo-5-concept-art-sampling-revealed',
+  },
+  {
+    title: 'World Building and Art Direction of Destiny',
+    outlet: '80 Level',
+    kind: 'Feature',
+    year: '2015',
+    href: 'https://80.lv/articles/world-building-and-art-direction-of-destiny',
+  },
+  {
+    title: 'Destiny’s concept art is as beautiful as the game itself',
+    outlet: 'VG247',
+    kind: 'Feature',
+    year: '2014',
+    href: 'https://www.vg247.com/destinys-concept-art-is-as-beautiful-as-the-game-itself',
+  },
+  {
+    title: 'Destiny concept art featured in gallery exhibition',
+    outlet: 'Polygon',
+    kind: 'Feature',
+    year: '2013',
+    href: 'https://www.polygon.com/2013/10/27/5031974/destiny-concept-art-featured-in-gallery-exhibition/',
+  },
+  {
+    title: 'Destiny Drawing Board: Duke MK.44',
+    outlet: 'Bungie.net',
+    kind: 'Feature',
+    year: '2013',
+    href: 'https://www.bungie.net/7/en/News/Article/11068/7_Destiny-Drawing-Board-Duke-MK44',
   },
 ];
 

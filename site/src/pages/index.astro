@@ -28,7 +28,9 @@ const gdcTalks = press.filter((item) => item.outlet.includes('GDC')).length;
 const bookCount = publications.length;
 const pressOutlets = [...new Set(press.filter((item) => !item.outlet.includes('GDC')).map((item) => item.outlet))];
 const featuredTalk = press.find((item) => item.year === '2026' && item.href);
-const featuredArticle = press.find((item) => item.outlet === 'Kotaku' && item.href);
+const featuredArticle = press.find(
+  (item) => item.href === 'https://kotaku.com/the-best-video-game-concept-art-of-2015-1749190177',
+);
 ---
 
 <BaseLayout
