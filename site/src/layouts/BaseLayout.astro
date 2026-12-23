@@ -44,11 +44,11 @@ const ogImageUrl = ogResized ? new URL(ogResized.src, site.url).href : ogImage;
 
 type PressSubject =
   | {
-      '@type': 'Event';
+      '@type': 'CreativeWork';
       name: string;
       url: string;
-      startDate?: string;
-      organizer: { '@type': 'Organization'; name: string };
+      dateCreated?: string;
+      genre: string;
     }
   | {
       '@type': 'PodcastEpisode';
@@ -67,14 +67,15 @@ type PressSubject =
 
 const subjectOf: PressSubject[] = press.flatMap((item): PressSubject[] => {
   if (!item.href) return [];
-  if (item.format === 'talk' || item.outlet.includes('GDC')) {
+  // Describe the talk itself. Some links are recordings, others are archived schedules.
+  if (item.format === 'talk') {
     return [
       {
-        '@type': 'Event',
+        '@type': 'CreativeWork',
         name: item.title,
         url: item.href,
-        startDate: item.year,
-        organizer: { '@type': 'Organization', name: 'Game Developers Conference' },
+        dateCreated: item.year,
+        genre: 'Conference talk',
       },
     ];
   }
