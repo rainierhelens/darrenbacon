@@ -10,12 +10,14 @@ import { shippedGames } from '../data/credits';
 import { press } from '../data/press';
 import { publications } from '../data/publications';
 import { RESUME_PDF_URL, RESUME_PDF_FILENAME } from '../config/features';
+import SearchHead from '../components/SearchHead.astro';
 import Analytics from '../components/Analytics.astro';
 
 const linkedIn = socialLinks.find((link) => link.label === 'LinkedIn');
 const linkedInHref = linkedIn?.href ?? 'https://www.linkedin.com/in/darrenbacon/';
 const mailtoHref = `mailto:${site.email}`;
 const pageTitle = `${site.name}: Leadership Brief`;
+const description = 'One-page leadership brief for Darren Bacon, art director for franchise and studio leadership.';
 const gdcTalks = press.filter((item) => item.outlet.includes('GDC')).length;
 const bookCount = publications.length;
 const pressOutlets = [...new Set(press.filter((item) => !item.outlet.includes('GDC')).map((item) => item.outlet))];
@@ -73,10 +75,12 @@ const briefRoles = signatureCredentials.map((cred) =>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
-    <link rel="canonical" href={`${site.url}/brief/`} />
-    <meta
-      name="description"
-      content="One-page leadership brief for Darren Bacon, art director for franchise and studio leadership."
+    <meta name="description" content={description} />
+    <SearchHead
+      {pageTitle}
+      {description}
+      canonicalUrl={site.url + "/brief/"}
+      ogImage={site.url + "/images/halo/halo10.jpg"}
     />
     <Analytics />
   </head>

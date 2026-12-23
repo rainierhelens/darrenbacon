@@ -34,6 +34,7 @@ const featuredArticle = press.find(
 ---
 
 <BaseLayout
+  pressItems={featuredTalk?.href && featuredArticle?.href ? [featuredTalk, featuredArticle] : []}
   title={site.name}
   description="Art Director on Halo Infinite and author of the Halo Art Index. Darren Bacon leads art teams and franchise visual strategy across Halo, Destiny, and Marathon."
 >

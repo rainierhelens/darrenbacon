@@ -7,8 +7,8 @@ const dist = path.join(siteRoot, 'dist');
 const site = 'https://www.darrenbacon.com';
 
 /**
- * GitHub Pages serves the built files as-is. It already 301s a directory
- * (`/about` → `/about/`) but it has no redirect config for a real file, so
+ * GitHub Pages can serve /about.html for /about as well. It has no
+ * configurable HTTP redirects for an individual file, so
  * `/about.html` cannot be an HTTP 301. A 0-second meta refresh is the
  * permanent redirect Google documents for that case. Astro's own `redirects`
  * option cannot be used here: it would replace `path/index.html` with a

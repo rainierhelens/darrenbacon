@@ -19,6 +19,7 @@ const { images, altPrefix = 'Artwork', groupId = `grid-${images.length}-${images
       images.map((src, index) => {
         const target = lightboxTarget(src);
         const caption = captionFor(src);
+        const label = caption.title ?? caption.alt;
         return (
         <button
           type="button"
@@ -29,7 +30,7 @@ const { images, altPrefix = 'Artwork', groupId = `grid-${images.length}-${images
           data-src={target.src}
           data-type={target.type}
           data-caption={caption.title}
-          aria-label={caption.title ? `Open ${caption.title}` : `Open image ${index + 1} of ${images.length}`}
+          aria-label={label ? `Open ${label}` : `Open image ${index + 1} of ${images.length}`}
         >
           <ResponsiveImage
             src={src}

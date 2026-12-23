@@ -3,7 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Publications from '../components/Publications.astro';
 import PressList from '../components/PressList.astro';
 import { experience, shippedGames } from '../data/credits';
-import { profileLinks } from '../data/site';
+import { press } from '../data/press';
+import { profileLinks, site } from '../data/site';
 import {
   careerSpine,
   leadershipPhilosophy,
@@ -17,6 +18,8 @@ const reelVideo = '/images/about/darren-bacon-about.mp4';
 ---
 
 <BaseLayout
+  pressItems={press}
+  ogImage={site.url + site.portrait}
   title="About"
   description="Darren Bacon, art director leading art teams and franchise visual strategy across Halo, Destiny, and Marathon."
 >
