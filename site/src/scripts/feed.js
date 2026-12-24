@@ -6,6 +6,55 @@ function initFeed(){
 const byId=id=>feed.querySelector("#"+id);
 const entries=byId('entries'),end=byId('end'),tiles=byId('tiles'),grid=byId('grid'),stream=byId('stream');
 const profile=feed.querySelector('.feed-head a').href;
+const header=document.querySelector('body > header');
+const playbackEvents=new AbortController();
+const {signal}=playbackEvents;
+let active=null, playbackFrame=0;
+
+// Keep playback separate from the generous preload distance. Only switch
+// players on a change of focus, so a manual pause survives small scrolls.
+function focusVideo(next,autoplay=true){
+ if(next===active)return;
+ active?.pause();
+ active=next;
+ if(next&&autoplay){
+  next.muted=true;
+  next.play().catch(()=>{}); // Native controls remain usable if autoplay is blocked.
+ }
+}
+function updatePlayback(){
+ playbackFrame=0;
+ if(document.hidden||entries.hidden||!feed.isConnected)return focusVideo(null);
+ const top=Math.max(0,header?.getBoundingClientRect().bottom??0);
+ const center=(top+innerHeight)/2;
+ let closest=null,distance=Infinity;
+ for(const video of entries.querySelectorAll('video')){
+  const rect=video.getBoundingClientRect();
+  const visible=Math.min(rect.bottom,innerHeight)-Math.max(rect.top,top);
+  if(!rect.height||visible<Math.min(rect.height,innerHeight-top)*0.5)continue;
+  const delta=Math.abs(rect.top+rect.height/2-center);
+  if(delta<distance){closest=video;distance=delta}
+ }
+ focusVideo(closest);
+}
+function schedulePlayback(){
+ if(!playbackFrame&&!signal.aborted)playbackFrame=requestAnimationFrame(updatePlayback);
+}
+window.addEventListener('scroll',schedulePlayback,{passive:true,signal});
+window.addEventListener('resize',schedulePlayback,{signal});
+window.addEventListener('pageshow',schedulePlayback,{signal});
+window.addEventListener('pagehide',()=>focusVideo(null),{signal});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)focusVideo(null);
+ else schedulePlayback();
+},{signal});
+entries.addEventListener('play',e=>{
+ if(e.target.paused)return;
+ if(document.hidden||entries.hidden)e.target.pause();
+ else focusVideo(e.target,false);
+},{capture:true,signal});
+const sizeObserver=new ResizeObserver(schedulePlayback);
+sizeObserver.observe(entries);
 function make(tag,parent,label,cls){
  const el=document.createElement(tag);
  if(label)el.textContent=label;
@@ -64,9 +113,19 @@ function render(post){
  function slide(n){
  index=(n+media.length)%media.length;
  const m=media[index];
- if(item)item.remove();
+ if(item===active&&item)focusVideo(null);
+ item?.remove();
  item=document.createElement(m.video?'video':'img');
- if(m.video){item.controls=true;item.playsInline=true;item.preload='metadata';if(m.poster)item.poster=m.poster;item.setAttribute('aria-label',post.caption||'Video')}
+ if(m.video){
+  item.controls=true;
+  item.playsInline=true;
+  item.defaultMuted=true;
+  item.muted=true;
+  item.loop=true;
+  item.preload='metadata';
+  if(m.poster)item.poster=m.poster;
+  item.setAttribute('aria-label',post.caption||'Video');
+ }
  else item.alt=m.alt||post.caption||'Artwork by Darren Bacon';
  const current=item;
  current.onerror=()=>{
@@ -75,9 +134,11 @@ function render(post){
   fallback.className='media-unavailable';
   fallback.textContent='Media temporarily unavailable';
   current.replaceWith(fallback);item=fallback;
+  schedulePlayback();
  };
  frame.classList.toggle('playing-media',!!m.video);
  item.src=m.src;frame.prepend(item);
+ schedulePlayback();
  if(output)output.textContent=(index+1)+' / '+media.length;
  }
  if(media.length>1){
@@ -126,7 +187,8 @@ function load(count=3){
 function layout(isGrid){
  entries.hidden=isGrid;tiles.hidden=!isGrid;end.hidden=isGrid;
  grid.setAttribute('aria-pressed',String(isGrid));stream.setAttribute('aria-pressed',String(!isGrid));
- if(isGrid)entries.querySelectorAll('video').forEach(v=>v.pause());
+ if(isGrid)focusVideo(null);
+ else schedulePlayback();
 }
 grid.onclick=()=>{
  layout(true);
@@ -150,9 +212,12 @@ grid.onclick=()=>{
  });
 };
 stream.onclick=()=>layout(false);
-entries.addEventListener('play',e=>entries.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()}),true);
 load(observer?3:posts.length);
  document.addEventListener('astro:before-swap',()=>{
+  playbackEvents.abort();
+  cancelAnimationFrame(playbackFrame);
+  sizeObserver.disconnect();
+  focusVideo(null);
   nearby?.disconnect();
   observer?.disconnect();
   entries.querySelectorAll('video').forEach(v=>v.pause());
