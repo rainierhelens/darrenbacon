@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/feed.css';
+---
+<BaseLayout
+  title="@artofbacon"
+  description="Sketches, concept art and process videos by Darren Bacon. Browse the @artofbacon Instagram archive in a feed or grid."
+  ogImage="https://www.darrenbacon.com/images/halo/halo45.jpg"
+>
+<div id="feed">
+  <div class="feed-head">
+    <span class="portrait" aria-hidden="true"></span>
+    <div><h1>@artofbacon</h1><p>Darren Bacon</p></div>
+    <a class="instagram" href="https://www.instagram.com/artofbacon/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.7" r=".5"/></svg><span>Instagram ↗</span></a>
+  </div>
+  <div class="views" role="group" aria-label="Post layout">
+    <button id="stream" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M6 1.5h12M6 22.5h12"/></svg>Feed</button>
+    <button id="grid" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Grid</button>
+  </div>
+  <div id="entries"></div>
+  <div id="tiles" hidden></div>
+  <div id="end" role="status"></div>
+</div>
+  <script src="../scripts/feed.js"></script>
+</BaseLayout>

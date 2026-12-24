@@ -1,0 +1,51 @@
+#feed{max-width:660px;margin:auto;padding:clamp(32px,4vw,64px) 20px 70px}
+#feed [hidden]{display:none}
+#feed svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#feed :is(button,a){cursor:pointer;transition:background-color .18s,color .18s}
+#feed :is(button,a):hover{color:var(--color-accent)}
+#feed button{min-height:44px}
+.feed-head,.byline,.views,.actions,#feed .instagram,.views button{display:flex;align-items:center}
+.feed-head{gap:20px;margin-bottom:28px}
+#feed h1{font-size:clamp(22px,4vw,34px);letter-spacing:-.045em;font-weight:650;line-height:1.15}
+.feed-head p{margin-top:5px;font-size:14px;color:var(--color-muted)}
+#feed .portrait{flex:none;width:36px;aspect-ratio:1;border-radius:50%;background:url(/portrait.jpg) center/cover;box-shadow:0 0 0 2px var(--color-bg),0 0 0 3px var(--color-accent)}
+#feed .feed-head .portrait{width:76px;margin-left:4px}
+#feed .instagram{margin-left:auto;gap:8px;border:1px solid var(--color-border);padding:10px 14px;border-radius:var(--control-radius);font-size:14px;font-weight:550}
+.views{justify-content:center;gap:36px;border-bottom:1px solid var(--color-border)}
+.views button{gap:8px;color:var(--color-muted);font-size:14px;font-weight:550;padding:0 10px 10px;border-bottom:2px solid transparent}
+#feed .views svg{width:17px}
+.views button[aria-pressed=true]{border-color:currentColor;color:var(--color-accent)}
+#feed article{padding:22px 0 28px;border-bottom:1px solid var(--color-border);scroll-margin-top:90px}
+.byline{gap:12px;padding:0 4px 15px;font-size:14px}
+.byline time{color:var(--color-muted);font-size:13px}
+.byline time:before{content:"·";margin-right:12px}
+#feed figure{position:relative;overflow:hidden;border-radius:var(--control-radius);background:#0c0b09;touch-action:pan-y pinch-zoom}
+#feed img,#feed video{display:block;width:100%;max-height:72svh;object-fit:contain}
+#feed video{height:min(72svh,720px)}
+#feed .controls{display:flex;align-items:center;position:absolute;top:12px;right:12px;border-radius:10px;background:#151411dd;font-size:13px;font-variant-numeric:tabular-nums}
+.controls button{width:44px;font-size:20px}
+.media-unavailable{display:grid;place-items:center;min-height:200px;color:var(--color-muted)}
+.actions{gap:4px;margin:4px 0 2px -9px}
+.actions a,.actions button{display:grid;place-items:center;min-width:42px;height:44px}
+#feed .original{margin-left:auto;font-size:13px;color:var(--color-muted)}
+#feed .caption{font-size:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+#feed .caption button{min-height:0;color:var(--color-muted);font-weight:500}
+#feed .caption button:hover,.tag{color:var(--color-accent)}
+#feed .handle{font-weight:650}
+#end{text-align:center;color:var(--color-muted);padding-top:28px;font-size:14px}
+#feed figure.pending{height:min(72svh,620px)}
+#feed figure img{min-height:min(32svh,300px)}
+#tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:20px}
+#tiles button{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:var(--control-radius);background:var(--color-border)}
+#tiles img{height:100%;object-fit:cover}
+#tiles button:hover img{opacity:.8}
+#tiles svg{position:absolute;right:10px;top:10px;color:white;filter:drop-shadow(0 1px 3px #000)}
+@media(max-width:560px){
+ #feed{padding-inline:14px}
+ .feed-head{gap:12px;margin-bottom:20px}
+ #feed .feed-head .portrait{width:50px}
+ .feed-head p,.byline time{font-size:12px}
+ #feed .instagram{padding:10px}
+ .instagram span{position:absolute;clip-path:inset(100%)}
+ #tiles{gap:4px}
+}

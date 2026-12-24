@@ -34,6 +34,7 @@ export const heroBackgrounds = [
 export const nav = [
   { label: 'Work', href: '/art-direction/' },
   { label: 'Concept', href: '/concept/' },
+  { label: '@artofbacon', href: '/artofbacon/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
 ] as const;
@@ -64,6 +65,7 @@ export const personSameAs: readonly string[] = (() => {
   const artstation = socialLinks.find((link) => link.label === 'ArtStation')?.href;
   const ordered = [
     linkedInProfile,
+    'https://www.tiktok.com/@artofbacon',
     ...(artstation ? [artstation] : []),
     ...profileLinks,
     ...socialLinks.map((link) => link.href),

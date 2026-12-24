@@ -1,12 +1,11 @@
 ---
-import { nav, site, socialLinks } from '../data/site';
+import { nav, site } from '../data/site';
 import { RESUME_URL, RESUME_LABEL, resumeAvailable } from '../config/features';
 
 const currentPath =
   Astro.url.pathname === '/' || Astro.url.pathname.endsWith('/')
     ? Astro.url.pathname
     : `${Astro.url.pathname}/`;
-const instagram = socialLinks.find((link) => link.label === 'Instagram');
 ---
 
 <header class="sticky top-0 z-50 border-b border-border/60 bg-bg/80 backdrop-blur-xl">
@@ -46,18 +45,6 @@ const instagram = socialLinks.find((link) => link.label === 'Instagram');
     </nav>
 
     <div class="hidden items-center gap-6 sm:flex">
-      {
-        instagram && (
-          <a
-            href={instagram.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-sm text-muted transition-colors hover:text-accent"
-          >
-            {site.handle}
-          </a>
-        )
-      }
       {
         resumeAvailable && (
           <a

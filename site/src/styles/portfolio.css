@@ -1,0 +1,64 @@
+
+:root{--color-bg:#151411;--color-surface:#211f1b;--color-surface-elevated:#292720;--color-border:#454238;--color-muted:#b8b4a5;--color-fg:#f5f1e3;--color-accent:#f4ed9e;--color-accent-dim:#e5dc80;--teal:#68a8a1;--red:#c83e42}
+body,footer,header,section.bg-bg{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='174' height='174'%3E%3Cfilter id='t'%3E%3CfeTurbulence baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath opacity='.047' filter='url(%23t)' d='M0 0h174v174H0z'/%3E%3C/svg%3E")}
+header .nav-link:after{height:5px;bottom:-6px;clip-path:polygon(0 39%,34% 9%,70% 13%,99% 31%,100% 58%,64% 54%,30% 69%,1% 95%)}
+header .nav-link:focus-visible:after{transform:scaleX(1)}
+::selection{background:var(--teal);color:#151411}
+:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+
+#hero-backgrounds:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 18% 74%,#100f0bcc,transparent 64%);opacity:.42}
+.hero-sub{color:#c9c5b7}
+header .nav-link:after{height:3px}
+
+/* Portfolio spacing and page changes */
+@media screen {
+  :root {
+    --section-space: clamp(4.5rem, 6.6vw, 6.5rem);
+    --section-feature: clamp(5.5rem, 7.7vw, 7.5rem);
+    --control-radius: 10px;
+  }
+  main > section:is(.py-16,.py-14),
+  main > section > .mx-auto:is(.py-16,.py-14) {
+    padding-block: var(--section-space);
+  }
+  main > section.py-20,
+  main > section > .mx-auto.py-20 {
+    padding-block: var(--section-feature);
+  }
+  main > section > .mx-auto.py-6 { padding-block: 2rem }
+  main > section > .mx-auto.py-8 { padding-block: clamp(2.5rem,3.5vw,3.5rem) }
+  main > section > .mx-auto.pt-16.pb-8 {
+    padding-top: var(--section-space);
+    padding-bottom: clamp(2.75rem,4vw,4rem);
+  }
+  main > section > .mx-auto.pt-12.pb-20 { padding-top: var(--section-space) }
+  main > section > .grid.pb-24 { padding-bottom: var(--section-feature) }
+  main > .flex.flex-wrap.pb-8 { padding-bottom: 2.5rem }
+  main > section[id] { scroll-margin-top: 4.5rem }
+  main .rounded-2xl,
+  :is(header,main,footer) :is(a,button).rounded-full[class*="px-"],
+  .toolbar :is(.download,.contact-cta,button) {
+    border-radius: var(--control-radius);
+  }
+  main :is(a,button).rounded-full:is(.text-xs,.press-filter) { border-radius: 7px }
+  @media(max-width: 640px) {
+    :root { --section-space: 4.25rem; --section-feature: 5.25rem }
+    main > section > .mx-auto.pt-12.pb-20 { padding-top: 3.5rem }
+  }
+}
+@keyframes portfolio-arrive {
+  from { opacity: .35; translate: 0 5px }
+  to { opacity: 1; translate: 0 0 }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  body > main {
+    animation: portfolio-arrive 220ms cubic-bezier(.22,.7,.3,1) backwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body > main { animation: none }
+}
+
+/* Handle */
+header a[href="/artofbacon/"]{text-transform:none;letter-spacing:.015em}
+@media(min-width:768px) and (max-width:1023px){header nav[aria-label="Main navigation"]{gap:1rem}header nav[aria-label="Main navigation"]+div{display:none}}
