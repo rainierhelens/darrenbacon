@@ -29,8 +29,9 @@
     "url": "https://www.instagram.com/reel/DNeYEwRSLZd/",
     "media": [
       {
-        "src": "/instagram/2-0-src.webp",
-        "video": false
+        "src": "/instagram/2-0-src.mp4",
+        "video": true,
+        "poster": "/instagram/2-0-src.webp"
       }
     ]
   },
@@ -53,7 +54,8 @@
     "media": [
       {
         "src": "/instagram/4-0-src.webp",
-        "video": false
+        "video": false,
+        "instagramOnly": true
       }
     ]
   },
@@ -64,7 +66,8 @@
     "media": [
       {
         "src": "/instagram/5-0-src.webp",
-        "video": false
+        "video": false,
+        "instagramOnly": true
       }
     ]
   },
@@ -87,7 +90,8 @@
     "media": [
       {
         "src": "/instagram/7-0-src.webp",
-        "video": false
+        "video": false,
+        "instagramOnly": true
       }
     ]
   },
@@ -98,7 +102,8 @@
     "media": [
       {
         "src": "/instagram/8-0-src.webp",
-        "video": false
+        "video": false,
+        "instagramOnly": true
       }
     ]
   },
@@ -121,7 +126,8 @@
     "media": [
       {
         "src": "/instagram/10-0-src.webp",
-        "video": false
+        "video": false,
+        "instagramOnly": true
       }
     ]
   },
@@ -132,7 +138,8 @@
     "media": [
       {
         "src": "/instagram/11-0-src.webp",
-        "video": false
+        "video": false,
+        "instagramOnly": true
       }
     ]
   },
@@ -143,7 +150,8 @@
     "media": [
       {
         "src": "/instagram/12-0-src.webp",
-        "video": false
+        "video": false,
+        "instagramOnly": true
       }
     ]
   },
@@ -154,7 +162,8 @@
     "media": [
       {
         "src": "/instagram/13-0-src.webp",
-        "video": false
+        "video": false,
+        "instagramOnly": true
       }
     ]
   },
@@ -165,7 +174,8 @@
     "media": [
       {
         "src": "/instagram/14-0-src.webp",
-        "video": false
+        "video": false,
+        "instagramOnly": true
       }
     ]
   },
@@ -188,7 +198,8 @@
     "media": [
       {
         "src": "/instagram/16-0-src.webp",
-        "video": false
+        "video": false,
+        "instagramOnly": true
       }
     ]
   },
@@ -199,7 +210,8 @@
     "media": [
       {
         "src": "/instagram/17-0-src.webp",
-        "video": false
+        "video": false,
+        "instagramOnly": true
       }
     ]
   },
@@ -354,7 +366,8 @@
     "media": [
       {
         "src": "/instagram/30-0-src.webp",
-        "video": false
+        "video": false,
+        "instagramOnly": true
       }
     ]
   },
@@ -474,8 +487,9 @@
     "url": "https://www.instagram.com/reel/DF0vpRmSC3b/",
     "media": [
       {
-        "src": "/instagram/38-0-src.webp",
-        "video": false
+        "src": "/images/contact/bladerunner-sequence-06.mp4",
+        "video": true,
+        "poster": "/instagram/38-0-src.webp"
       }
     ]
   },
@@ -486,7 +500,8 @@
     "media": [
       {
         "src": "/instagram/39-0-src.webp",
-        "video": false
+        "video": false,
+        "instagramOnly": true
       }
     ]
   },
@@ -577,7 +592,8 @@
     "media": [
       {
         "src": "/instagram/45-0-src.webp",
-        "video": false
+        "video": false,
+        "instagramOnly": true
       }
     ]
   },
@@ -588,7 +604,8 @@
     "media": [
       {
         "src": "/instagram/46-0-src.webp",
-        "video": false
+        "video": false,
+        "instagramOnly": true
       }
     ]
   },
@@ -758,7 +775,8 @@
     "media": [
       {
         "src": "/instagram/61-0-src.webp",
-        "video": false
+        "video": false,
+        "instagramOnly": true
       }
     ]
   },
@@ -769,7 +787,8 @@
     "media": [
       {
         "src": "/instagram/62-0-src.webp",
-        "video": false
+        "video": false,
+        "instagramOnly": true
       }
     ]
   },
@@ -908,7 +927,8 @@
     "media": [
       {
         "src": "/instagram/72-0-src.webp",
-        "video": false
+        "video": false,
+        "instagramOnly": true
       }
     ]
   },
@@ -931,7 +951,8 @@
     "media": [
       {
         "src": "/instagram/74-0-src.webp",
-        "video": false
+        "video": false,
+        "instagramOnly": true
       }
     ]
   },
@@ -1945,7 +1966,8 @@
     "media": [
       {
         "src": "/instagram/137-0-src.webp",
-        "video": false
+        "video": false,
+        "instagramOnly": true
       }
     ]
   },

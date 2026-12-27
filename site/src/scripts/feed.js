@@ -159,14 +159,15 @@ function render(post){
   icon(link(actions,post.url),'View comments on Instagram','M21 11.5a9 9 0 0 1-13 8L3 21l1.5-5a9 9 0 1 1 16.5-4.5Z');
   const share=make('button',actions);
   icon(share,'Share post','M22 2 9 14 2 10 22 2 14 22 9 14');
-  const original=link(actions,post.url,'Original post ↗','original');
+  const label=media[0].instagramOnly?'Watch on Instagram ↗':'Original post ↗';
+  const original=link(actions,post.url,label,'original');
   share.onclick=async()=>{
    try{
     if(navigator.share)await navigator.share({url:post.url});
     else{
      await navigator.clipboard.writeText(post.url);
      original.textContent='Link copied';
-     setTimeout(()=>original.textContent='Original post ↗',1800);
+     setTimeout(()=>original.textContent=label,1800);
     }
    }catch(e){if(e.name!=='AbortError')window.prompt('Copy post link',post.url)}
   };
@@ -197,7 +198,7 @@ grid.onclick=()=>{
   const btn=make('button',tiles),m=post.media[0];
   const label='Open post '+(i+1)+' of '+posts.length;
   btn.setAttribute('aria-label',label);
-  if(m.video)icon(btn,label,'M5 3 21 12 5 21Z');
+  if(m.video||m.instagramOnly)icon(btn,label,'M5 3 21 12 5 21Z');
   else if(post.media.length>1)icon(btn,label,'M3 3H17V17H3ZM7 21H21V7');
   if(!m.video||m.poster){
    const img=make('img',btn);img.alt='';img.loading='lazy';img.src=m.poster||m.src;
