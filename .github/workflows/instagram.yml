@@ -1,0 +1,60 @@
+name: Sync Instagram feed
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: artofbacon-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /site/package*.json
+            /site/scripts/sync-instagram*.mjs
+            /site/src/data/feed.json
+            /site/public/instagram/ig-*
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Prepare importer
+        working-directory: site
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          mkdir -p public/instagram
+          node --test scripts/sync-instagram.test.mjs
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Import new posts
+        working-directory: site
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: node scripts/sync-instagram.mjs
+      - name: Publish only when the feed changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- site/src/data/feed.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse site/src/data/feed.json site/public/instagram/ig-*
+          git commit -m 'Import new @artofbacon posts'
+          git push origin HEAD:main
+          # Pushes made with GITHUB_TOKEN do not automatically trigger Pages.
+          gh workflow run deploy-site.yml --ref main
