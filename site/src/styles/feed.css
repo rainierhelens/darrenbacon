@@ -46,6 +46,6 @@
  #feed .feed-head .portrait{width:50px}
  .feed-head p,.byline time{font-size:12px}
  #feed .instagram{padding:10px}
- .instagram span{position:absolute;clip-path:inset(100%)}
+ .instagram span{position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
  #tiles{gap:4px}
 }
